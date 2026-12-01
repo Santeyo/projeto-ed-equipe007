@@ -1,10 +1,13 @@
 # Projeto Final ED — Player Multimídia (Tema 7)
 
 ## Integrantes
-- Nome Completo 1 — Matrícula
-- Nome Completo 2 — Matrícula
-- Nome Completo 3 — Matrícula
-- Nome Completo 4 — Matrícula
+
+* Flávio Santiago Martins Filho — 202606840021
+* outro nome — matricula
+* mais outro — numeros
+* e mais um — outra matricula
 
 ## Como compilar, testar e executar
-*(Comandos serão atualizados na entrega final)*
+
+*(Colocar aqui os comandos)*
+
