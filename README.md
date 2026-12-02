@@ -3,7 +3,7 @@
 ## Integrantes
 
 * Flávio Santiago Martins Filho — 202606840021
-* outro nome — matricula
+* Gabriela Patrocinio Do Rosario — 202507040033
 * mais outro — numeros
 * e mais um — outra matricula
 
