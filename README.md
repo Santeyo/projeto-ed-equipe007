@@ -6,6 +6,7 @@
 * Gabriela Patrocinio Do Rosario — 202507040033
 * mais outro — numeros
 * e mais um — outra matricula
+* uma quinta pessoa - matricula
 
 ## Como compilar, testar e executar
 
