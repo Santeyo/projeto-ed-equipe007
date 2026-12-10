@@ -1,4 +1,5 @@
 package br.ufpa.ed.player.servico;
+
 import br.ufpa.ed.player.estruturas.Lista;
 import br.ufpa.ed.player.estruturas.Fila;
 import br.ufpa.ed.player.estruturas.Pilha;
@@ -29,15 +30,18 @@ public class PlayerMultimidia {
 
         if (!tocarDepois.isEmpty()) {
             midiaAtual = tocarDepois.dequeue();
+            midiaAtual.reproduzir();
             return;
         }
 
         if (indiceAtual + 1 < playlist.size()) {
             indiceAtual++;
             midiaAtual = playlist.get(indiceAtual);
+            midiaAtual.reproduzir();
         } else if (repetir && playlist.size() > 0) {
             indiceAtual = 0;
             midiaAtual = playlist.get(0);
+            midiaAtual.reproduzir();
         } else {
             midiaAtual = null;
         }
@@ -54,6 +58,7 @@ public class PlayerMultimidia {
             return;
         }
         midiaAtual = historico.pop();
+        midiaAtual.reproduzir();
 
         // Reposiciona o índice, para o "próxima" não pular músicas
         for (int i = 0; i < playlist.size(); i++) {
@@ -82,6 +87,4 @@ public class PlayerMultimidia {
     public boolean isRepetir() {
         return repetir;
     }
-}
-    
 }
