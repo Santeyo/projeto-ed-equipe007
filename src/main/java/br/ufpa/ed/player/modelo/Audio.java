@@ -1,19 +1,19 @@
 package br.ufpa.ed.player.modelo;
 
 public class Audio extends Midia {
-    private int bitrateKbps;
+    private String formato;
 
-    public Audio(String titulo, String autor, int duracaoExtra, int bitrateKbps) {
+    public Audio(String titulo, String autor, int duracaoExtra, String formato) {
         super(titulo, autor, duracaoExtra);
-        this.bitrateKbps = bitrateKbps;
+        this.formato = formato;
     }
 
-    public int getBitrateKbps() {
-        return bitrateKbps;
+    public String getFormato() {
+        return formato;
     }
 
-    public void setBitrateKbps(int bitrateKbps) {
-        this.bitrateKbps = bitrateKbps;
+    public void setFormato(String formato) {
+        this.formato = formato;
     }
 
     @Override
@@ -23,6 +23,6 @@ public class Audio extends Midia {
 
     @Override
     public String descreverDetalhes() {
-        return "[Bitrate: " + bitrateKbps + " kbps]";
+        return "[Formato: " + formato + "]";
     }
 }
