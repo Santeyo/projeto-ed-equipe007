@@ -1,7 +1,14 @@
-tipo;titulo;autor;duracao;extra
+tipo;titulo;autor;duracaoExtra;extra
 VIDEO;Aula Estruturas de Dados;Prof. UFPA;600;1080p
 AUDIO;Trilha Lo-Fi Estudo;BeatMaker;185;MP3
 IMAGEM;Diagrama Pilha e Fila;Equipe 007;10;1920x1080
 VIDEO;Demo Projeto Java;Equipe 007;120;720p
 AUDIO;Podcast Tecnologia;DevCast;900;AAC
 IMAGEM;Slide Capa Apresentacao;Equipe 007;8;1280x720
+VIDEO;Tutorial Git e GitHub;Monitor ED;450;1080p
+AUDIO;Efeito Sonoro Notificacao;SoundLab;3;WAV
+IMAGEM;Fluxograma Arquitetura;Equipe 007;12;2560x1440
+VIDEO;Revisao Polimorfismo Java;Prof. UFPA;780;1080p
+AUDIO;Mix Synthwave Codigo;RetroSound;1240;FLAC
+IMAGEM;Mapa Mental Estruturas;Equipe 007;15;3840x2160
+
