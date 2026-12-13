@@ -13,7 +13,6 @@ public class PlayerMultimidia {
     private int indiceAtual;
     private boolean repetir;
 
-    
     public PlayerMultimidia(Lista<Midia> playlist, Fila<Midia> tocarDepois, Pilha<Midia> historico) {
         this.playlist = playlist;
         this.tocarDepois = tocarDepois;
@@ -30,20 +29,18 @@ public class PlayerMultimidia {
 
         if (!tocarDepois.isEmpty()) {
             midiaAtual = tocarDepois.dequeue();
-            midiaAtual.reproduzir();
             return;
         }
 
         if (indiceAtual + 1 < playlist.size()) {
             indiceAtual++;
             midiaAtual = playlist.get(indiceAtual);
-            midiaAtual.reproduzir();
-        } else if (repetir && playlist.size() > 0) {
+        } else if (repetir && !playlist.isEmpty()) {
             indiceAtual = 0;
             midiaAtual = playlist.get(0);
-            midiaAtual.reproduzir();
         } else {
             midiaAtual = null;
+            System.out.println("Fim da playlist. Nenhuma midia em reproducao.");
         }
     }
 
@@ -55,23 +52,31 @@ public class PlayerMultimidia {
 
     public void voltarMidia() {
         if (historico.isEmpty()) {
+            System.out.println("Historico vazio. Nao ha midia anterior.");
             return;
         }
         midiaAtual = historico.pop();
-        midiaAtual.reproduzir();
 
-        // Reposiciona o índice, para o "próxima" não pular músicas
-        for (int i = 0; i < playlist.size(); i++) {
-            if (playlist.get(i) == midiaAtual) {
+        // Percorre com Iterator em O(n) para reposicionar o índice sem chamar get(i) no laço
+        int i = 0;
+        for (Midia m : playlist) {
+            if (m == midiaAtual) {
                 indiceAtual = i;
                 break;
             }
+            i++;
         }
     }
 
     public void listarPlaylist() {
-        for (int i = 0; i < playlist.size(); i++) {
-            System.out.println(playlist.get(i));
+        if (playlist.isEmpty()) {
+            System.out.println("A playlist esta vazia.");
+            return;
+        }
+        int i = 0;
+        for (Midia m : playlist) {
+            System.out.println("[" + i + "] " + m);
+            i++;
         }
     }
 

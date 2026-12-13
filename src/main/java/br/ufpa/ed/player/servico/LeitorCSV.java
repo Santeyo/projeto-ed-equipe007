@@ -21,17 +21,13 @@ public class LeitorCSV {
         try (BufferedReader br = new BufferedReader(
                 new InputStreamReader(new FileInputStream(caminhoArquivo), StandardCharsets.UTF_8))) {
 
-            String linha = br.readLine(); // Pula o cabeçalho (tipo;titulo;autor;duracao;extra)
+            String linha = br.readLine(); // Pula o cabeçalho
 
             while ((linha = br.readLine()) != null) {
-                if (linha.trim().isEmpty()) {
-                    continue;
-                }
+                if (linha.trim().isEmpty()) continue;
 
                 String[] partes = linha.split(";");
-                if (partes.length < 5) {
-                    continue;
-                }
+                if (partes.length < 5) continue;
 
                 String tipo = partes[0].trim().toUpperCase();
                 String titulo = partes[1].trim();
@@ -49,16 +45,13 @@ public class LeitorCSV {
                     case "IMAGEM":
                         lista.add(new Imagem(titulo, autor, duracao, extra));
                         break;
-                    default:
-                        System.out.println("Tipo de mídia desconhecido ignorado: " + tipo);
                 }
             }
-        } catch (IOException e) {
+        } catch (IOException | NumberFormatException e) {
             System.out.println("Erro ao ler o arquivo CSV: " + e.getMessage());
-        } catch (NumberFormatException e) {
-            System.out.println("Erro de formato numérico na duração do CSV: " + e.getMessage());
         }
 
         return lista;
     }
 }
+
